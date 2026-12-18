@@ -19,7 +19,7 @@ public interface AttemptRepository extends JpaRepository<Attempt, UUID> {
 
     Page<Attempt> findByAssessmentIdAndUserId(UUID assessmentId, UUID userId, Pageable pageable);
 
-    List<Attempt> findByUserIdOrderByCreatedAtDesc(UUID userId);
+    Page<Attempt> findByUserIdOrderByCreatedAtDesc(UUID userId, Pageable pageable);
 
     Optional<Attempt> findByAssessmentIdAndUserIdAndStatusIn(UUID assessmentId, UUID userId, List<Attempt.Status> statuses);
 
